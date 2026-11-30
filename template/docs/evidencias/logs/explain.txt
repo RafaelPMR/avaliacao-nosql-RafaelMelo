@@ -1,0 +1,56 @@
+> db.products.getIndexes()
+  _id_: {"_id":1}
+  categoriaId_1_ativo_1: {"categoriaId":1,"ativo":1}
+  ativo_1_preco_1: {"ativo":1,"preco":1}
+> db.products.countDocuments() = 17
+
+> db.products.find({ ativo: true, preco: { $gte: 100, $lte: 1000 } }).explain("executionStats")
+
+===== Plano escolhido pelo MongoDB (com índice ativo_1_preco_1) =====
+winningPlan ............: FETCH <- IXSCAN (ativo_1_preco_1)
+rejectedPlans ..........: 0
+nReturned ..............: 6
+executionTimeMillis ....: 28
+totalKeysExamined ......: 6
+totalDocsExamined ......: 6
+
+> db.products.find({ ativo: true, preco: { $gte: 100, $lte: 1000 } }).hint({ $natural: 1 }).explain("executionStats")
+
+===== Comparação: varredura forçada da coleção (sem índice) =====
+winningPlan ............: COLLSCAN
+rejectedPlans ..........: 0
+nReturned ..............: 6
+executionTimeMillis ....: 1
+totalKeysExamined ......: 0
+totalDocsExamined ......: 17
+
+----- executionStats bruto (consulta original) -----
+{
+  executionSuccess: true,
+  nReturned: 6,
+  executionTimeMillis: 28,
+  totalKeysExamined: 6,
+  totalDocsExamined: 6,
+  executionStages: {
+    stage: 'FETCH',
+    nReturned: 6,
+    docsExamined: 6,
+    inputStage: {
+      stage: 'IXSCAN',
+      indexName: 'ativo_1_preco_1',
+      keyPattern: {
+        ativo: 1,
+        preco: 1
+      },
+      indexBounds: {
+        ativo: [
+          '[true, true]'
+        ],
+        preco: [
+          '[100, 1000]'
+        ]
+      },
+      keysExamined: 6
+    }
+  }
+}

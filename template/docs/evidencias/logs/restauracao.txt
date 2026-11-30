@@ -1,0 +1,27 @@
+$ # Banco de destino ainda não existe (restauração em OUTRO banco de teste)
+  avaliacao_nosql_dsm_restore existe? false
+
+$ mongorestore --uri="mongodb://127.0.0.1:27017/avaliacao_nosql_dsm_restore" ./backup/avaliacao_nosql_dsm
+2026-11-30T20:26:44.293-0300	The --db and --collection flags are deprecated for this use-case; please use --nsInclude instead, i.e. with --nsInclude=${DATABASE}.${COLLECTION}
+2026-11-30T20:26:44.316-0300	building a list of collections to restore from `backup\avaliacao_nosql_dsm` dir
+2026-11-30T20:26:44.317-0300	don't know what to do with file `backup\avaliacao_nosql_dsm\prelude.json`, skipping...
+2026-11-30T20:26:44.317-0300	reading metadata for `avaliacao_nosql_dsm_restore.products` from `backup\avaliacao_nosql_dsm\products.metadata.json`
+2026-11-30T20:26:44.318-0300	reading metadata for `avaliacao_nosql_dsm_restore.categories` from `backup\avaliacao_nosql_dsm\categories.metadata.json`
+2026-11-30T20:26:44.338-0300	restoring `avaliacao_nosql_dsm_restore.categories` from `backup\avaliacao_nosql_dsm\categories.bson`
+2026-11-30T20:26:44.342-0300	restoring `avaliacao_nosql_dsm_restore.products` from `backup\avaliacao_nosql_dsm\products.bson`
+2026-11-30T20:26:44.349-0300	finished restoring `avaliacao_nosql_dsm_restore.categories` (4 documents, 0 failures)
+2026-11-30T20:26:44.352-0300	finished restoring `avaliacao_nosql_dsm_restore.products` (17 documents, 0 failures)
+2026-11-30T20:26:44.352-0300	restoring indexes for collection `avaliacao_nosql_dsm_restore.products` from metadata
+2026-11-30T20:26:44.352-0300	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"categoriaId_1_ativo_1", "v":2}, Key:bson.D{bson.E{Key:"categoriaId", Value:1}, bson.E{Key:"ativo", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-30T20:26:44.352-0300	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"ativo_1_preco_1", "v":2}, Key:bson.D{bson.E{Key:"ativo", Value:1}, bson.E{Key:"preco", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-30T20:26:44.352-0300	restoring indexes for collection `avaliacao_nosql_dsm_restore.categories` from metadata
+2026-11-30T20:26:44.352-0300	index: &idx.IndexDocument{Options:bson.M{"background":true, "name":"nome_1", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"nome", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-30T20:26:44.399-0300	21 document(s) restored successfully. 0 document(s) failed to restore.
+
+$ mongosh avaliacao_nosql_dsm_restore   # confirmação: coleções, contagens e índices
+  show collections -> ["categories","products"]
+  coleção      origem  restaurado  confere
+  categories       4           4   OK
+  products        17          17   OK
+  índices restaurados em products: _id_, categoriaId_1_ativo_1, ativo_1_preco_1
+  produto de teste no banco restaurado: {"nome":"Monitor 24 TESTE-AVALIACAO","preco":950,"estoque":13,"ativo":false}

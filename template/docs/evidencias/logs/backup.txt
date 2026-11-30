@@ -1,0 +1,19 @@
+$ mongodump --version
+mongodump version: 100.20.1
+
+$ # Contagem ANTES do backup (banco de origem avaliacao_nosql_dsm)
+  categories: 4 documentos
+  products: 17 documentos
+
+$ mongodump --uri="mongodb://127.0.0.1:27017/avaliacao_nosql_dsm" --out="./backup"
+2026-11-30T20:26:26.116-0300	writing `avaliacao_nosql_dsm.products` to `backup\avaliacao_nosql_dsm\products.bson`
+2026-11-30T20:26:26.153-0300	writing `avaliacao_nosql_dsm.categories` to `backup\avaliacao_nosql_dsm\categories.bson`
+2026-11-30T20:26:26.158-0300	done dumping `avaliacao_nosql_dsm.products` (17 documents)
+2026-11-30T20:26:26.159-0300	done dumping `avaliacao_nosql_dsm.categories` (4 documents)
+
+$ find ./backup -type f   # arquivos gerados
+  ./backup/avaliacao_nosql_dsm/categories.bson  (563 bytes)
+  ./backup/avaliacao_nosql_dsm/categories.metadata.json  (284 bytes)
+  ./backup/avaliacao_nosql_dsm/prelude.json  (50 bytes)
+  ./backup/avaliacao_nosql_dsm/products.bson  (3765 bytes)
+  ./backup/avaliacao_nosql_dsm/products.metadata.json  (447 bytes)
